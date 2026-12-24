@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#122b29"><meta name="description" content="Track expenses with friends and settle fairly.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>SplitJourney · Group expenses</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <a class="logo" href="#"><span class="logo-mark">₹</span><span>split<span class="brand-accent">journey.</span></span></a>
+  <div class="nav-label">WORKSPACE</div>
+  <div id="groups" class="group-list"></div>
+  <button class="new-group" data-action="new-group"><span>＋</span> New group</button>
+  <div class="side-bottom"><div class="local-note"><span class="local-icon">✓</span><div><strong>On this device</strong><small>Changes save automatically</small></div></div><button class="text-button" data-action="backup">Export backup</button><button class="text-button" data-action="import">Import backup</button></div>
+</aside>
+<main>
+<header class="topbar"><div class="mobile-brand"><span class="logo-mark">₹</span> splitjourney.</div><div class="breadcrumb">My groups <span>/</span> <strong id="breadcrumb"></strong></div><div class="topbar-right"><button id="installBtn" class="button secondary small" data-action="install-app" hidden>Install app</button><button class="button outline small" data-action="share">Share summary</button><button class="icon-button" data-action="settings" aria-label="Group settings" title="Group settings">⚙</button></div></header>
+<div class="mobile-group-select"><label for="mobileGroups">Group</label><select id="mobileGroups"></select><button class="button secondary small" data-action="new-group">＋ New</button></div>
+<div id="mainContent" class="content"></div>
+</main>
+</div>
+<div id="dialog" class="modal" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" hidden><div class="modal-card" id="modalCard"><div id="modalContent"></div></div></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<input id="importFile" type="file" accept=".json,application/json" hidden>
+<script src="engine.js"></script><script src="app.js"></script>
+</body>
+</html>

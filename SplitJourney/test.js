@@ -1,0 +1,12 @@
+const assert = require('node:assert/strict');
+const {allocate, balances, settle} = require('./engine.js');
+assert.deepEqual(allocate(10000, ['a','b','c'], 'equal'), {a:3334,b:3333,c:3333});
+assert.deepEqual(allocate(10000, ['a','b'], 'exact', {a:20,b:80}), {a:2000,b:8000});
+assert.deepEqual(allocate(10000, ['a','b'], 'percent', {a:25,b:75}), {a:2500,b:7500});
+assert.deepEqual(allocate(10000, ['a','b','c'], 'shares', {a:2,b:1,c:1}), {a:5000,b:2500,c:2500});
+assert.throws(()=>allocate(10000,['a','b'],'percent',{a:50,b:40}));
+const group={members:[{id:'a'},{id:'b'},{id:'c'}],expenses:[{amount:90000,payer:'a',split:{a:30000,b:30000,c:30000}},{amount:60000,payer:'b',split:{b:30000,c:30000}}],payments:[]};
+assert.deepEqual(settle(balances(group).items),[{from:'c',to:'a',amount:60000}]);
+group.payments.push({from:'c',to:'a',amount:60000});
+assert.deepEqual(settle(balances(group).items),[]);
+console.log('All tests passed.');
